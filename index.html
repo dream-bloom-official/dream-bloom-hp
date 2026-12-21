@@ -310,7 +310,10 @@
         btn.setAttribute("aria-expanded", open ? "true" : "false");
         btn.textContent = open ? "過去のお知らせを閉じる ▲" : "過去のお知らせを見る（" + older + "件）▼";
       });
-      listEl.parentNode.insertBefore(btn, listEl.nextSibling);
+      var card = document.createElement("div");
+      card.className = "news-more-card";
+      card.appendChild(btn);
+      listEl.parentNode.insertBefore(card, listEl.nextSibling);
     }
   }).catch(function(){
     listEl.closest("section").style.display = "none";
