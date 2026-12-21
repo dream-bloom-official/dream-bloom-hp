@@ -291,13 +291,14 @@
       return 0;
     });
     if (items.length === 0) { listEl.closest("section").style.display = "none"; return; }
-    var SHOW = 2;
+    var SHOW = 1;
     listEl.innerHTML = items.map(function(it, i){
       var linkHtml = it.link ? '<a class="news-link" href="' + escapeHtml(it.link) + '" target="_blank" rel="noopener">詳しくはこちら →</a>' : '';
       var imgUrl = driveImage(it.image);
       var imgHtml = imgUrl ? '<img class="news-img" src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(it.title) + '" loading="lazy">' : '';
       return '<div class="news-item' + (i >= SHOW ? ' news-old' : '') + (i === SHOW ? ' news-peek' : '') + '"><div class="news-date">' + escapeHtml(it.date) + '</div><h3>' + escapeHtml(it.title) + '</h3>' + imgHtml + '<p>' + escapeHtml(it.body) + '</p>' + linkHtml + '</div>';
     }).join("");
+    document.querySelectorAll(".news-more").forEach(function(el){ el.remove(); });
     if (items.length > SHOW) {
       var older = items.length - SHOW;
       var btn = document.createElement("button");

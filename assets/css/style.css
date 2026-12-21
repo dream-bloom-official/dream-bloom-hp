@@ -258,6 +258,14 @@ nav.main-nav a:hover{color:var(--rose-deep);}
 }
 .news-item.news-old{display:none;}
 .news-list.is-open .news-item.news-old{display:block;}
+/* 開いたときは枠の中でスクロール（ページの上部をお知らせで埋めない） */
+.news-list.is-open{
+  max-height:420px;overflow-y:auto;padding:2px 8px 10px 2px;
+  scrollbar-width:thin;scrollbar-color:var(--rose-deep) transparent;
+}
+.news-list.is-open::-webkit-scrollbar{width:8px;}
+.news-list.is-open::-webkit-scrollbar-thumb{background:var(--rose-deep);border-radius:8px;}
+.news-list.is-open::-webkit-scrollbar-track{background:rgba(122,59,84,.1);border-radius:8px;}
 /* 閉じているとき: 3件目をぼかして少しだけ見せ、「続きがある」と伝える */
 .news-list:not(.is-open) .news-item.news-peek{
   display:block;max-height:84px;overflow:hidden;position:relative;
