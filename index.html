@@ -296,7 +296,7 @@
       var linkHtml = it.link ? '<a class="news-link" href="' + escapeHtml(it.link) + '" target="_blank" rel="noopener">詳しくはこちら →</a>' : '';
       var imgUrl = driveImage(it.image);
       var imgHtml = imgUrl ? '<img class="news-img" src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(it.title) + '" loading="lazy">' : '';
-      return '<div class="news-item' + (i >= SHOW ? ' news-old' : '') + '"><div class="news-date">' + escapeHtml(it.date) + '</div><h3>' + escapeHtml(it.title) + '</h3>' + imgHtml + '<p>' + escapeHtml(it.body) + '</p>' + linkHtml + '</div>';
+      return '<div class="news-item' + (i >= SHOW ? ' news-old' : '') + (i === SHOW ? ' news-peek' : '') + '"><div class="news-date">' + escapeHtml(it.date) + '</div><h3>' + escapeHtml(it.title) + '</h3>' + imgHtml + '<p>' + escapeHtml(it.body) + '</p>' + linkHtml + '</div>';
     }).join("");
     if (items.length > SHOW) {
       var older = items.length - SHOW;
@@ -310,10 +310,7 @@
         btn.setAttribute("aria-expanded", open ? "true" : "false");
         btn.textContent = open ? "過去のお知らせを閉じる ▲" : "過去のお知らせを見る（" + older + "件）▼";
       });
-      var card = document.createElement("div");
-      card.className = "news-more-card";
-      card.appendChild(btn);
-      listEl.parentNode.insertBefore(card, listEl.nextSibling);
+      listEl.parentNode.insertBefore(btn, listEl.nextSibling);
     }
   }).catch(function(){
     listEl.closest("section").style.display = "none";
